@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Polar Viajes | Agencias</title>
+    <meta name="description" content="Conoce las agencias de viaje asociadas y califícalas.">
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <script src="js/theme.js" defer></script>
+    
+    <style>
+        body { padding-top: 70px; }
+        .navbar-brand img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; margin-right: 10px; }
+        
+        /* Efecto Flip 3D (CSS) */
+        .flip-card { background-color: transparent; perspective: 1000px; height: 380px; cursor: pointer; }
+        .flip-card-inner { position: relative; width: 100%; height: 100%; text-align: center; transition: transform 0.6s; transform-style: preserve-3d; border-radius: 12px; box-shadow: 0 8px 16px rgba(0,0,0,0.1); }
+        
+        /* Efecto Flip activado por jQuery toggleClass */
+        .flip-card.flipped .flip-card-inner { transform: rotateY(180deg); }
+        
+        .flip-card-front, .flip-card-back { position: absolute; width: 100%; height: 100%; -webkit-backface-visibility: hidden; backface-visibility: hidden; border-radius: 12px; padding: 2rem; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+        
+        .flip-card-front { background-color: var(--color-surface); color: var(--color-text); }
+        .flip-card-front img { max-width: 120px; max-height: 120px; object-fit: contain; margin-bottom: 1.5rem; }
+        
+        .flip-card-back { background-color: var(--primary-color, #0d6efd); color: white; transform: rotateY(180deg); }
+        .flip-card-back a { margin-top: auto; }
+        
+        /* Rating System */
+        .rating-stars i { cursor: pointer; transition: transform 0.2s; display: inline-block; }
+        .rating-stars i:hover { transform: scale(1.2); }
+
+        /* Sistema de puntuación (animado mediante jQuery) */
+        .agency-rating i { color: rgba(255, 255, 255, 0.4); font-size: 1.2rem; display: inline-block; transition: color 0.3s ease, transform 0.3s ease; }
+        .agency-rating i.golden { color: #ffc107; transform: scale(1.15); }
+    </style>
+</head>
+<body class="bg-light">
+
+    <!-- Cabecera principal y barra de navegación Bootstrap -->
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top shadow">
+            <div class="container">
+                <a class="navbar-brand d-flex align-items-center" href="index.html">
+                    <img src="assets/icons/icono-pagina-viaje.jpeg" alt="Logo">
+                    Polar Viajes
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                
+                <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                    <ul class="navbar-nav align-items-center">
+                        <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="destinos.html" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="bi bi-globe-americas me-1"></i> Destinos
+                            </a>
+                            <ul class="dropdown-menu shadow mt-0" aria-labelledby="navbarDropdown" style="border-radius: 0;">
+                                <li><a class="dropdown-item" href="destinos.html?filter=all">Todos los Destinos</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item" href="destinos.html?filter=playa">Sol y Playa</a></li>
+                                <li><a class="dropdown-item" href="destinos.html?filter=cultural">Cultural</a></li>
+                                <li><a class="dropdown-item" href="destinos.html?filter=aventura">Aventura</a></li>
+                                <li><a class="dropdown-item" href="destinos.html?filter=gastronomico">Gastronómico</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item"><a class="nav-link active" href="agencias.html">Agencias</a></li>
+                        <li class="nav-item"><a class="nav-link" href="precios.html">Precios</a></li>
+                        <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
+                        <li class="nav-item"><a class="nav-link" href="contacto.html">Contacto</a></li>
+                        <li class="nav-item ms-3">
+                            <button id="themeToggle" class="btn btn-outline-light btn-sm rounded-circle" aria-label="Alternar modo oscuro">
+                                🌙
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container py-5">
+        <section class="text-center mb-5">
+            <h1 class="display-4 fw-bold">Nuestras Agencias Aliadas</h1>
+            <p class="lead text-muted">Trabajamos con las mejores agencias para garantizarte una experiencia inolvidable.<br></p>
+        </section>
+
+        <!-- Tarjetas de agencias con efecto Flip (Bootstrap Grid + CSS 3D + jQuery Toggle) -->
+        <section class="row g-4 mb-5">
+            <div class="col-md-4">
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <img src="assets/images/globaltrips.png" alt="Agencia Global Trips">
+                            <h3 class="fw-bold">Global Trip</h3>
+                            <p class="text-muted">Especialistas en viajes internacionales y cruceros por todo el mundo.</p>
+                            <span class="mt-auto badge bg-light text-primary border border-primary"><i class="bi bi-arrow-clockwise"></i> Girar para más información</span>
+                        </div>
+                        <div class="flip-card-back">
+                            <div class="agency-rating mb-2" title="Calificación: 3.0 de 5">
+                                <i class="bi bi-star-fill active-star"></i>
+                                <i class="bi bi-star-fill active-star"></i>
+                                <i class="bi bi-star-fill active-star"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <span class="ms-1 fw-bold">(3.0)</span>
+                            </div>
+                            <h3 class="fw-bold border-bottom pb-2 mb-3">Contacto</h3>
+                            <p class="mb-2"><i class="bi bi-geo-alt-fill"></i> Av. Libertad 123, Buenos Aires</p>
+                            <p class="mb-2"><i class="bi bi-telephone-fill"></i> +54 11 1234-5678</p>
+                            <p class="mb-3"><i class="bi bi-envelope-fill"></i> info@globaltrips.com</p>
+                            <a href="contacto.html" class="btn btn-warning text-dark fw-bold rounded-pill px-4 shadow-sm">Solicitar Asesoría</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <img src="assets/images/ecoaventuras.png" alt="EcoAventura">
+                            <h3 class="fw-bold">EcoAventuras</h3>
+                            <p class="text-muted">Tu mejor opción para turismo de naturaleza, montaña y exploración.</p>
+                            <span class="mt-auto badge bg-light text-primary border border-primary"><i class="bi bi-arrow-clockwise"></i> Girar para más información</span>
+                        </div>
+                        <div class="flip-card-back">
+                            <div class="agency-rating mb-2" title="Calificación: 4.0 de 5">
+                                <i class="bi bi-star-fill active-star"></i>
+                                <i class="bi bi-star-fill active-star"></i>
+                                <i class="bi bi-star-fill active-star"></i>
+                                <i class="bi bi-star-fill active-star"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <span class="ms-1 fw-bold">(4.0)</span>
+                            </div>
+                            <h3 class="fw-bold border-bottom pb-2 mb-3">Contacto</h3>
+                            <p class="mb-2"><i class="bi bi-geo-alt-fill"></i> San Martín 456, Mendoza</p>
+                            <p class="mb-2"><i class="bi bi-telephone-fill"></i> +54 261 8765-4321</p>
+                            <p class="mb-3"><i class="bi bi-envelope-fill"></i> eco@aventura.com</p>
+                            <a href="contacto.html" class="btn btn-warning text-dark fw-bold rounded-pill px-4 shadow-sm">Solicitar Asesoría</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <img src="assets/images/skyhigh.jpeg" alt="SkyHigh Vuelos">
+                            <h3 class="fw-bold">SkyHigh Vuelos</h3>
+                            <p class="text-muted">Las mejores tarifas en tickets aéreos a nivel mundial y regional.</p>
+                            <span class="mt-auto badge bg-light text-primary border border-primary"><i class="bi bi-arrow-clockwise"></i> Girar para más información</span>
+                        </div>
+                        <div class="flip-card-back">
+                            <div class="agency-rating mb-2" title="Calificación: 5.0 de 5">
+                                <i class="bi bi-star-fill active-star"></i>
+                                <i class="bi bi-star-fill active-star"></i>
+                                <i class="bi bi-star-fill active-star"></i>
+                                <i class="bi bi-star-fill active-star"></i>
+                                <i class="bi bi-star-fill active-star"></i>
+                                <span class="ms-1 fw-bold">(5.0)</span>
+                            </div>
+                            <h3 class="fw-bold border-bottom pb-2 mb-3">Contacto</h3>
+                            <p class="mb-2"><i class="bi bi-geo-alt-fill"></i> Belgrano 789, Córdoba</p>
+                            <p class="mb-2"><i class="bi bi-telephone-fill"></i> +54 351 9876-5432</p>
+                            <p class="mb-3"><i class="bi bi-envelope-fill"></i> ventas@skyhigh.com</p>
+                            <a href="contacto.html" class="btn btn-warning text-dark fw-bold rounded-pill px-4 shadow-sm">Solicitar Asesoría</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sistema de calificación con estrellas armadas con jQuery -->
+        <section class="rating-section bg-white p-5 rounded-4 shadow-sm text-center mx-auto" style="max-width: 600px;">
+            <h2 class="fw-bold mb-4">¿Cómo calificarías nuestra red de agencias?</h2>
+            
+            <div class="rating-container">
+                <div class="rating-stars text-warning display-4 mb-3" data-selected="0">
+                    <i class="bi bi-star star" data-value="1"></i>
+                    <i class="bi bi-star star" data-value="2"></i>
+                    <i class="bi bi-star star" data-value="3"></i>
+                    <i class="bi bi-star star" data-value="4"></i>
+                    <i class="bi bi-star star" data-value="5"></i>
+                </div>
+                <div id="rating-feedback" class="fs-5 fw-bold text-success" style="display: none;"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Pie de página con información y enlaces Bootstrap -->
+    <footer class="bg-dark text-light pt-5 pb-3 mt-5">
+        <div class="container">
+            <div class="row gy-4">
+                <div class="col-lg-4">
+                    <h5 class="fw-bold mb-3">Acerca de Nosotros</h5>
+                    <p class="text-muted">Somos tu mejor opción para planificar viajes inolvidables. Descubre destinos, agencias y precios en un solo lugar.</p>
+                    <div class="d-flex gap-3 mt-3">
+                        <a href="#" class="d-inline-block" title="Facebook"><span class="sprite sprite-fb"></span></a>
+                        <a href="#" class="d-inline-block" title="Twitter"><span class="sprite sprite-tw"></span></a>
+                        <a href="#" class="d-inline-block" title="Instagram"><span class="sprite sprite-ig"></span></a>
+                    </div>
+                </div>
+
+                <div class="col-lg-4">
+                    <h5 class="fw-bold mb-3">Suscríbete al Newsletter</h5>
+                    <form class="d-flex" onsubmit="event.preventDefault();">
+                        <input type="email" class="form-control me-2" placeholder="Tu correo electrónico" required>
+                        <button type="submit" class="btn btn-primary d-flex align-items-center gap-2"><span class="sprite sprite-send"></span> Suscribir</button>
+                    </form>
+                </div>
+
+                <div class="col-lg-4">
+                    <h5 class="fw-bold mb-3"><span class="sprite sprite-map me-2"></span>Nuestra Ubicación</h5>
+                    <div class="ratio ratio-16x9 rounded overflow-hidden">
+                        <iframe src="https://www.openstreetmap.org/export/embed.html?bbox=-65.34211158752443%2C-24.195392656910793%2C-65.26417732238771%2C-24.16104271816553&amp;layer=mapnik" title="Mapa de Ubicación" loading="lazy"></iframe>
+                    </div>
+                </div>
+            </div>
+            <hr class="mt-5 border-secondary">
+            <div class="text-center text-muted">
+                <p class="mb-0">&copy; 2026 Polar Viajes.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- jQuery CDN -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        $(document).ready(function() {
+            
+            // 1. Efecto Toggle Flip y Animación de Estrellas con jQuery (Hover)
+            $('.flip-card').hover(function() {
+                // Alternar clase para el giro (jQuery toggleClass tal como pide el TP)
+                $(this).toggleClass('flipped');
+                
+                if ($(this).hasClass('flipped')) {
+                    // Animación de estrellas con jQuery (llenado escalonado)
+                    $(this).find('.active-star').each(function(index) {
+                        let $star = $(this);
+                        setTimeout(function() {
+                            $star.addClass('golden');
+                        }, 150 * (index + 1));
+                    });
+                } else {
+                    // Quitar color al instante si se retira el cursor
+                    $(this).find('.active-star').removeClass('golden');
+                }
+            });
+
+            // 2. Sistema de Rating con Estrellas General (jQuery)
+            $('.star').on('mouseenter', function() {
+                let val = $(this).data('value');
+                // Al pasar el cursor, pintar hasta la estrella actual
+                $('.star').each(function() {
+                    if ($(this).data('value') <= val) {
+                        $(this).removeClass('bi-star').addClass('bi-star-fill');
+                    } else {
+                        $(this).removeClass('bi-star-fill').addClass('bi-star');
+                    }
+                });
+            }).on('mouseleave', function() {
+                // Al quitar el cursor, restaurar al valor seleccionado (si hay)
+                let activeVal = $('.rating-stars').data('selected');
+                $('.star').each(function() {
+                    if ($(this).data('value') <= activeVal) {
+                        $(this).removeClass('bi-star').addClass('bi-star-fill');
+                    } else {
+                        $(this).removeClass('bi-star-fill').addClass('bi-star');
+                    }
+                });
+            }).on('click', function() {
+                // Al hacer clic, guardar el valor y mostrar mensaje
+                let val = $(this).data('value');
+                $('.rating-stars').data('selected', val);
+                
+                let mensaje = '';
+                if(val === 1) mensaje = 'Lamentamos que tu experiencia no haya sido la mejor. (1 estrella)';
+                else if(val === 5) mensaje = '¡Excelente! Nos alegra mucho. (5 estrellas)';
+                else mensaje = '¡Gracias por calificar con ' + val + ' estrellas!';
+
+                $('#rating-feedback').hide().text(mensaje).fadeIn();
+            });
+
+            // Dropdown en navbar para desktop
+            if ($(window).width() > 992) {
+                $('.navbar .dropdown').hover(function() {
+                    $(this).find('.dropdown-menu').first().stop(true, true).delay(100).slideDown();
+                }, function() {
+                    $(this).find('.dropdown-menu').first().stop(true, true).delay(50).slideUp();
+                });
+                
+                // Hacer que el enlace principal sea clickeable en escritorio
+                $('.navbar .dropdown > a').click(function() {
+                    location.href = this.href;
+                });
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Polar Viajes | Blog de Destinos</title>
+    <meta name="description" content="Artículos, noticias y guías de viaje al estilo revista.">
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <script src="js/theme.js" defer></script>
+    
+    <style>
+        body { padding-top: 70px; }
+        .navbar-brand img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; margin-right: 10px; }
+        
+        /* Animaciones Scroll */
+        .reveal-on-scroll { opacity: 0; transform: translateY(40px); transition: all 0.8s cubic-bezier(0.2, 0.8, 0.2, 1); }
+        .reveal-on-scroll.visible { opacity: 1; transform: translateY(0); }
+
+        /* Estilo Revista (Magazine Layout) */
+        .magazine-main-img { height: 450px; object-fit: cover; width: 100%; border-radius: 8px; margin-bottom: 1.5rem; }
+        .magazine-side-img { height: 180px; object-fit: cover; width: 100%; border-radius: 8px; margin-bottom: 1rem; }
+        
+        .article-card { transition: transform 0.3s; }
+        .article-card:hover { transform: translateY(-5px); }
+
+        /* Avatares CSS para comentarios */
+        .avatar-css { width: 50px; height: 50px; border-radius: 50%; background-color: var(--primary-color, #0d6efd); color: white; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 1.2rem; }
+    </style>
+</head>
+<body class="bg-light">
+
+    <!-- Cabecera principal y barra de navegación Bootstrap -->
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top shadow">
+            <div class="container">
+                <a class="navbar-brand d-flex align-items-center" href="index.html">
+                    <img src="assets/icons/icono-pagina-viaje.jpeg" alt="Logo">
+                    Polar Viajes
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                
+                <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                    <ul class="navbar-nav align-items-center">
+                        <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="destinos.html" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="bi bi-globe-americas me-1"></i> Destinos
+                            </a>
+                            <ul class="dropdown-menu shadow mt-0" aria-labelledby="navbarDropdown" style="border-radius: 0;">
+                                <li><a class="dropdown-item" href="destinos.html?filter=all">Todos los Destinos</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item" href="destinos.html?filter=playa">Sol y Playa</a></li>
+                                <li><a class="dropdown-item" href="destinos.html?filter=cultural">Cultural</a></li>
+                                <li><a class="dropdown-item" href="destinos.html?filter=aventura">Aventura</a></li>
+                                <li><a class="dropdown-item" href="destinos.html?filter=gastronomico">Gastronómico</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item"><a class="nav-link" href="agencias.html">Agencias</a></li>
+                        <li class="nav-item"><a class="nav-link" href="precios.html">Precios</a></li>
+                        <li class="nav-item"><a class="nav-link active" href="blog.html">Blog</a></li>
+                        <li class="nav-item"><a class="nav-link" href="contacto.html">Contacto</a></li>
+                        <li class="nav-item ms-3">
+                            <button id="themeToggle" class="btn btn-outline-light btn-sm rounded-circle" aria-label="Alternar modo oscuro">
+                                🌙
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container py-5">
+        
+        <div class="text-center mb-5 reveal-on-scroll">
+            <h1 class="display-3 fw-bold font-serif">El Viajero Diario</h1>
+            <p class="lead text-muted font-monospace fst-italic">Noticias, Crónicas y Descubrimientos del Mundo</p>
+        </div>
+
+        <!-- Filtros Dinámicos jQuery -->
+        <div class="d-flex justify-content-center gap-2 mb-5 border-bottom pb-4 reveal-on-scroll">
+            <button class="btn btn-outline-dark btn-sm rounded-pill px-3 filter-btn active" data-filter="all">Todas las Categorías</button>
+            <button class="btn btn-outline-dark btn-sm rounded-pill px-3 filter-btn" data-filter="reportajes">Reportajes</button>
+            <button class="btn btn-outline-dark btn-sm rounded-pill px-3 filter-btn" data-filter="guias">Guías Rápidas</button>
+            <button class="btn btn-outline-dark btn-sm rounded-pill px-3 filter-btn" data-filter="gastronomia">Gastronomía</button>
+        </div>
+
+        <!-- Layout tipo Revista -->
+        <div class="row g-5">
+            <!-- Artículo Principal (Columna Grande 8/12) -->
+            <div class="col-lg-8 blog-item" data-category="reportajes">
+                <article class="reveal-on-scroll">
+                    <img src="assets/images/mediterraneo.jpg" alt="Mediterráneo" class="magazine-main-img shadow-sm">
+                    <span class="text-primary fw-bold text-uppercase tracking-wide small">Reportajes • 13 Abril 2026</span>
+                    <h2 class="display-5 fw-bold mt-2">Renacimiento en el Mediterráneo: Rutas Ocultas</h2>
+                    <p class="text-muted fst-italic mb-4">Por Elena Gómez</p>
+                    
+                    <p class="fs-5 lh-lg" style="text-align: justify;">
+                        Lejos del bullicio de las capitales saturadas, existe un mundo paralelo donde el tiempo parece haberse detenido. Durante nuestra última expedición por las costas menos conocidas del sur de Europa, descubrimos pueblos pesqueros intactos, acantilados escarpados y una gastronomía que respeta las tradiciones centenarias.
+                    </p>
+                    <p class="fs-5 lh-lg" style="text-align: justify;">
+                        Los lugareños, celosos guardianes de su patrimonio, han comenzado a abrir sus puertas al turismo responsable. Aquí no encontrarás grandes cadenas hoteleras, sino pequeñas casas de huéspedes administradas por familias. Es un viaje a la esencia misma de la cultura, donde cada atardecer es un espectáculo privado.
+                    </p>
+                    <a href="#" class="btn btn-dark mt-3 rounded-0 px-4">Leer Historia Completa</a>
+                </article>
+            </div>
+
+            <!-- Barra Lateral con Artículos Secundarios (Columna Pequeña 4/12) -->
+            <div class="col-lg-4">
+                <div class="d-flex flex-column gap-4">
+                    
+                    <article class="blog-item reveal-on-scroll article-card" data-category="guias">
+                        <img src="assets/images/lagos.jpg" alt="Lagos" class="magazine-side-img shadow-sm">
+                        <span class="text-success fw-bold text-uppercase small">Guías Rápidas</span>
+                        <h4 class="fw-bold mt-2"><a href="#" class="text-dark text-decoration-none">Los 5 Lagos más Puros del Planeta</a></h4>
+                        <p class="text-muted small mb-0">Desde las Rocallosas canadienses hasta los Andes, una lista definitiva de reservas de agua prístina.</p>
+                    </article>
+
+                    <hr class="text-muted">
+
+                    <article class="blog-item reveal-on-scroll article-card" data-category="gastronomia">
+                        <img src="assets/images/asia.jpg" alt="Comida Asiática" class="magazine-side-img shadow-sm">
+                        <span class="text-danger fw-bold text-uppercase small">Gastronomía</span>
+                        <h4 class="fw-bold mt-2"><a href="#" class="text-dark text-decoration-none">Street Food en Asia: Guía de Supervivencia</a></h4>
+                        <p class="text-muted small mb-0">Cómo disfrutar de los mejores puestos callejeros en Bangkok y Tokio sin afectar tu estómago.</p>
+                    </article>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Sección de Comentarios (Simulados con jQuery) -->
+        <div class="row mt-5 pt-5 border-top reveal-on-scroll">
+            <div class="col-lg-8">
+                <h3 class="fw-bold mb-4">Comentarios de los Lectores</h3>
+                
+                <!-- Lista de comentarios -->
+                <div id="commentsList">
+                    <div class="d-flex mb-4">
+                        <div class="flex-shrink-0">
+                            <div class="avatar-css">ML</div>
+                        </div>
+                        <div class="ms-3">
+                            <h5 class="fw-bold mb-1">Martín López <span class="text-muted fs-6 fw-normal ms-2">Hace 2 horas</span></h5>
+                            <p class="text-secondary">Excelente reportaje. Tuve la oportunidad de visitar el sur de Italia el año pasado y es exactamente como lo describen. Ojalá se mantenga así de auténtico.</p>
+                        </div>
+                    </div>
+
+                    <div class="d-flex mb-4">
+                        <div class="flex-shrink-0">
+                            <div class="avatar-css bg-warning">SR</div>
+                        </div>
+                        <div class="ms-3">
+                            <h5 class="fw-bold mb-1">Sofía Ramírez <span class="text-muted fs-6 fw-normal ms-2">Hace 5 horas</span></h5>
+                            <p class="text-secondary">¡Me encantaron las fotos! Definitivamente agregaré estos destinos a mi lista para el próximo verano.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Formulario para agregar un nuevo comentario -->
+                <div class="card bg-white border shadow-sm rounded-4 mt-5">
+                    <div class="card-body p-4">
+                        <h5 class="fw-bold mb-3">Deja un comentario</h5>
+                        <form id="commentForm">
+                            <div class="mb-3">
+                                <input type="text" class="form-control" id="commentName" placeholder="Tu Nombre" required>
+                            </div>
+                            <div class="mb-3">
+                                <textarea class="form-control" id="commentText" rows="3" placeholder="Escribe tu opinión..." required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary rounded-pill px-4">Publicar Comentario</button>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Pie de página -->
+    <footer class="bg-dark text-light pt-5 pb-3 mt-5">
+        <div class="container">
+            <div class="row gy-4">
+                <div class="col-lg-4">
+                    <h5 class="fw-bold mb-3">Acerca de Nosotros</h5>
+                    <p class="text-muted">Somos tu mejor opción para planificar viajes inolvidables. Descubre destinos, agencias y precios en un solo lugar.</p>
+                    <div class="d-flex gap-3 mt-3">
+                        <a href="#" class="d-inline-block" title="Facebook"><span class="sprite sprite-fb"></span></a>
+                        <a href="#" class="d-inline-block" title="Twitter"><span class="sprite sprite-tw"></span></a>
+                        <a href="#" class="d-inline-block" title="Instagram"><span class="sprite sprite-ig"></span></a>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <h5 class="fw-bold mb-3">Suscríbete al Newsletter</h5>
+                    <form class="d-flex" onsubmit="event.preventDefault();">
+                        <input type="email" class="form-control me-2" placeholder="Tu correo electrónico" required>
+                        <button type="submit" class="btn btn-primary d-flex align-items-center gap-2"><span class="sprite sprite-send"></span> Suscribir</button>
+                    </form>
+                </div>
+
+                <div class="col-lg-4">
+                    <h5 class="fw-bold mb-3"><span class="sprite sprite-map me-2"></span>Nuestra Ubicación</h5>
+                    <div class="ratio ratio-16x9 rounded overflow-hidden">
+                        <iframe src="https://www.openstreetmap.org/export/embed.html?bbox=-65.34211158752443%2C-24.195392656910793%2C-65.26417732238771%2C-24.16104271816553&amp;layer=mapnik" title="Mapa de Ubicación" loading="lazy"></iframe>
+                    </div>
+                </div>
+            </div>
+            <hr class="mt-5 border-secondary">
+            <div class="text-center text-muted">
+                <p class="mb-0">&copy; 2026 Polar Viajes.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- jQuery CDN -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        $(document).ready(function() {
+            
+            // 1. Animaciones al hacer scroll continuas (Reveal on Scroll)
+            function checkScroll() {
+                
+                $('.reveal-on-scroll').each(function() {
+                    var elementTop = $(this).offset().top;
+                    var elementBottom = elementTop + $(this).outerHeight();
+                    var viewportTop = $(window).scrollTop();
+                    var viewportBottom = viewportTop + $(window).height();
+                    
+                    // Si el elemento está en la zona visible de la pantalla
+                    if (elementBottom > viewportTop && elementTop < viewportBottom - 50) {
+                        $(this).addClass('visible');
+                    } else {
+                        // Si sale de la pantalla, quitamos la clase para que se vuelva a animar la próxima vez
+                        $(this).removeClass('visible');
+                    }
+                });
+            }
+            
+            // Escuchar evento de scroll
+            $(window).on('scroll', checkScroll);
+            // Ejecutar al inicio para los elementos que ya están visibles
+            checkScroll();
+
+            // 2. Filtro por categorías con jQuery
+            $('.filter-btn').on('click', function() {
+                $('.filter-btn').removeClass('active');
+                $(this).addClass('active');
+
+                let filter = $(this).data('filter');
+                
+                if(filter === 'all') {
+                    $('.blog-item').fadeIn(400);
+                } else {
+                    $('.blog-item').hide();
+                    $('.blog-item[data-category="' + filter + '"]').fadeIn(400);
+                }
+                
+                // Refrescar el scroll check en caso de que los elementos filtrados necesiten animación
+                setTimeout(checkScroll, 450);
+            });
+
+            // 3. Comentarios Simulados (Añadir al DOM con jQuery)
+            $('#commentForm').on('submit', function(e) {
+                e.preventDefault();
+                
+                let name = $('#commentName').val().trim();
+                let text = $('#commentText').val().trim();
+                
+                // Obtener iniciales para el Avatar
+                let initials = name.substring(0, 2).toUpperCase();
+                
+                // Construir el HTML del nuevo comentario
+                let newCommentHTML = `
+                    <div class="d-flex mb-4" style="display:none;" id="newComment">
+                        <div class="flex-shrink-0">
+                            <div class="avatar-css bg-success">${initials}</div>
+                        </div>
+                        <div class="ms-3">
+                            <h5 class="fw-bold mb-1">${name} <span class="text-muted fs-6 fw-normal ms-2">Hace un momento</span></h5>
+                            <p class="text-secondary">${text}</p>
+                        </div>
+                    </div>
+                `;
+                
+                // Añadirlo al inicio de la lista y animarlo
+                $('#commentsList').prepend(newCommentHTML);
+                $('#newComment').slideDown(500).removeAttr('id');
+                
+                // Limpiar formulario
+                this.reset();
+            });
+
+            // Dropdown en navbar
+            if ($(window).width() > 992) {
+                $('.navbar .dropdown').hover(function() {
+                    $(this).find('.dropdown-menu').first().stop(true, true).delay(100).slideDown();
+                }, function() {
+                    $(this).find('.dropdown-menu').first().stop(true, true).delay(50).slideUp();
+                });
+                
+                // Hacer que el enlace principal sea clickeable en escritorio
+                $('.navbar .dropdown > a').click(function() {
+                    location.href = this.href;
+                });
+            }
+        });
+    </script>
+</body>
+</html>

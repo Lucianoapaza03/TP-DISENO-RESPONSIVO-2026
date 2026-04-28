@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Polar Viajes | Destinos</title>
+    <meta name="description" content="Explora nuestra galería de destinos organizados por categorías.">
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/pages/destinos.css">
+    <script src="js/theme.js" defer></script>
+    
+    <style>
+        body { padding-top: 70px; } /* Espacio para el navbar fixed */
+        .navbar-brand img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; margin-right: 10px; }
+        
+        /* Efecto Zoom en Cards (CSS) */
+        .zoom-container { overflow: hidden; position: relative; border-radius: 8px; }
+        .zoom-img { transition: transform 0.4s ease; width: 100%; height: 250px; object-fit: cover; }
+        
+        /* Clase que jQuery agregará/quitará para el zoom extra */
+        .jq-zoomed { transform: scale(1.15) !important; }
+        
+        .dest-card { border: none; border-radius: 8px; transition: box-shadow 0.3s; }
+        .dest-card:hover { box-shadow: 0 10px 20px rgba(0,0,0,0.15); }
+        .filter-btn.active { background-color: var(--primary-color, #0d6efd); color: white; }
+    </style>
+</head>
+<body class="bg-light">
+
+    <!-- Cabecera principal y barra de navegación Bootstrap -->
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top shadow">
+            <div class="container">
+                <a class="navbar-brand d-flex align-items-center" href="index.html">
+                    <img src="assets/icons/icono-pagina-viaje.jpeg" alt="Logo">
+                    Polar Viajes
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                
+                <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                    <ul class="navbar-nav align-items-center">
+                        <li class="nav-item">
+                            <a class="nav-link" href="index.html">Inicio</a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle active" href="destinos.html" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="bi bi-globe-americas me-1"></i> Destinos
+                            </a>
+                            <ul class="dropdown-menu shadow mt-0" aria-labelledby="navbarDropdown" style="border-radius: 0;">
+                                <li><a class="dropdown-item" href="destinos.html?filter=all">Todos los Destinos</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item" href="destinos.html?filter=playa">Sol y Playa</a></li>
+                                <li><a class="dropdown-item" href="destinos.html?filter=cultural">Cultural</a></li>
+                                <li><a class="dropdown-item" href="destinos.html?filter=aventura">Aventura</a></li>
+                                <li><a class="dropdown-item" href="destinos.html?filter=gastronomico">Gastronómico</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item"><a class="nav-link" href="agencias.html">Agencias</a></li>
+                        <li class="nav-item"><a class="nav-link" href="precios.html">Precios</a></li>
+                        <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
+                        <li class="nav-item"><a class="nav-link" href="contacto.html">Contacto</a></li>
+                        <li class="nav-item ms-3">
+                            <button id="themeToggle" class="btn btn-outline-light btn-sm rounded-circle" aria-label="Alternar modo oscuro">
+                                🌙
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container py-5">
+        <div class="text-center mb-5">
+            <h1 class="display-4 fw-bold">Explora Nuestros Destinos</h1>
+            <p class="lead text-muted">Encuentra el viaje perfecto para ti.</p>
+        </div>
+
+        <!-- Filtros Dinámicos (jQuery) -->
+        <div class="d-flex flex-wrap justify-content-center gap-2 mb-5" id="filters">
+            <button class="btn btn-outline-primary filter-btn active" data-filter="all">Todos</button>
+            <button class="btn btn-outline-primary filter-btn" data-filter="playa">Sol y Playa</button>
+            <button class="btn btn-outline-primary filter-btn" data-filter="cultural">Cultural</button>
+            <button class="btn btn-outline-primary filter-btn" data-filter="aventura">Aventura</button>
+            <button class="btn btn-outline-primary filter-btn" data-filter="gastronomico">Gastronómico</button>
+        </div>
+
+        <!-- Grid Responsive de Destinos (1, 2 o 3 columnas) -->
+        <div class="row g-4" id="destinations-grid">
+            
+            <div class="col-12 col-md-6 col-lg-4 dest-item" data-category="cultural">
+                <div class="card dest-card h-100 shadow-sm">
+                    <div class="zoom-container">
+                        <img src="assets/images/paris.JPG" class="card-img-top zoom-img" alt="París">
+                    </div>
+                    <div class="card-body text-center">
+                        <h5 class="card-title fw-bold">París, Francia</h5>
+                        <p class="card-text text-muted">Arte, historia y romance en cada esquina.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-4 dest-item" data-category="playa">
+                <div class="card dest-card h-100 shadow-sm">
+                    <div class="zoom-container">
+                        <img src="assets/images/maldivas.jpg" class="card-img-top zoom-img" alt="Maldivas">
+                    </div>
+                    <div class="card-body text-center">
+                        <h5 class="card-title fw-bold">Maldivas</h5>
+                        <p class="card-text text-muted">Un paraíso absoluto de aguas cristalinas.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-4 dest-item" data-category="aventura">
+                <div class="card dest-card h-100 shadow-sm">
+                    <div class="zoom-container">
+                        <img src="assets/images/patagonia.jpg" class="card-img-top zoom-img" alt="Patagonia">
+                    </div>
+                    <div class="card-body text-center">
+                        <h5 class="card-title fw-bold">Patagonia, Argentina</h5>
+                        <p class="card-text text-muted">Paisajes imponentes en el fin del mundo.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-4 dest-item" data-category="aventura cultural">
+                <div class="card dest-card h-100 shadow-sm">
+                    <div class="zoom-container">
+                        <img src="assets/images/machupicchu.jpg" class="card-img-top zoom-img" alt="Machu Picchu">
+                    </div>
+                    <div class="card-body text-center">
+                        <h5 class="card-title fw-bold">Machu Picchu, Perú</h5>
+                        <p class="card-text text-muted">El asombroso legado inca en las alturas.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-4 dest-item" data-category="gastronomico cultural">
+                <div class="card dest-card h-100 shadow-sm">
+                    <div class="zoom-container">
+                        <img src="assets/images/roma.jpg" class="card-img-top zoom-img" alt="Roma">
+                    </div>
+                    <div class="card-body text-center">
+                        <h5 class="card-title fw-bold">Roma, Italia</h5>
+                        <p class="card-text text-muted">Historia imperial y sabor inigualable.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-4 dest-item" data-category="playa">
+                <div class="card dest-card h-100 shadow-sm">
+                    <div class="zoom-container">
+                        <img src="assets/images/bali.jpg" class="card-img-top zoom-img" alt="Bali">
+                    </div>
+                    <div class="card-body text-center">
+                        <h5 class="card-title fw-bold">Bali, Indonesia</h5>
+                        <p class="card-text text-muted">Relajación profunda entre selvas y playas.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tabla de precios responsive -->
+        <div class="mt-5 pt-5 border-top">
+            <h2 class="text-center mb-4 fw-bold">Tarifas Base por Destino</h2>
+            <div class="table-responsive shadow-sm rounded">
+                <table class="table table-hover table-striped table-bordered mb-0 text-center align-middle">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Destino</th>
+                            <th>Categoría</th>
+                            <th>Alojamiento (Noche)</th>
+                            <th>Vuelos Desde</th>
+                            <th>Paquete Básico (7 días)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="fw-bold">París</td>
+                            <td>Cultural</td>
+                            <td>$120</td>
+                            <td>$600</td>
+                            <td>$1,500</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">Maldivas</td>
+                            <td>Playa</td>
+                            <td>$300</td>
+                            <td>$800</td>
+                            <td>$3,200</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">Patagonia</td>
+                            <td>Aventura</td>
+                            <td>$80</td>
+                            <td>$300</td>
+                            <td>$900</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">Machu Picchu</td>
+                            <td>Aventura / Cultural</td>
+                            <td>$60</td>
+                            <td>$400</td>
+                            <td>$850</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">Roma</td>
+                            <td>Gastronómico / Cultural</td>
+                            <td>$100</td>
+                            <td>$550</td>
+                            <td>$1,300</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">Bali</td>
+                            <td>Playa</td>
+                            <td>$40</td>
+                            <td>$900</td>
+                            <td>$1,100</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <!-- Pie de página con información y enlaces Bootstrap -->
+    <footer class="bg-dark text-light pt-5 pb-3 mt-5">
+        <div class="container">
+            <div class="row gy-4">
+                <div class="col-lg-4">
+                    <h5 class="fw-bold mb-3">Acerca de Nosotros</h5>
+                    <p class="text-muted">Somos tu mejor opción para planificar viajes inolvidables. Descubre destinos, agencias y precios en un solo lugar.</p>
+                    <div class="d-flex gap-3 mt-3">
+                        <a href="#" class="d-inline-block" title="Facebook"><span class="sprite sprite-fb"></span></a>
+                        <a href="#" class="d-inline-block" title="Twitter"><span class="sprite sprite-tw"></span></a>
+                        <a href="#" class="d-inline-block" title="Instagram"><span class="sprite sprite-ig"></span></a>
+                    </div>
+                </div>
+
+                <div class="col-lg-4">
+                    <h5 class="fw-bold mb-3">Suscríbete al Newsletter</h5>
+                    <form class="d-flex" onsubmit="event.preventDefault();">
+                        <input type="email" class="form-control me-2" placeholder="Tu correo electrónico" required>
+                        <button type="submit" class="btn btn-primary d-flex align-items-center gap-2"><span class="sprite sprite-send"></span> Suscribir</button>
+                    </form>
+                </div>
+
+                <div class="col-lg-4">
+                    <h5 class="fw-bold mb-3"><span class="sprite sprite-map me-2"></span>Nuestra Ubicación</h5>
+                    <div class="ratio ratio-16x9 rounded overflow-hidden">
+                        <iframe src="https://www.openstreetmap.org/export/embed.html?bbox=-65.34211158752443%2C-24.195392656910793%2C-65.26417732238771%2C-24.16104271816553&amp;layer=mapnik" title="Mapa de Ubicación" loading="lazy"></iframe>
+                    </div>
+                </div>
+            </div>
+            <hr class="mt-5 border-secondary">
+            <div class="text-center text-muted">
+                <p class="mb-0">&copy; 2026 Polar Viajes.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- jQuery CDN -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Script de interacciones -->
+    <script>
+        $(document).ready(function() {
+            
+            // 1. Efecto Zoom en Cards (jQuery + CSS)
+            $('.dest-card').hover(
+                function() {
+                    // MOUSEENTER
+                    $(this).find('.zoom-img').addClass('jq-zoomed');
+                }, 
+                function() {
+                    // MOUSELEAVE
+                    $(this).find('.zoom-img').removeClass('jq-zoomed');
+                }
+            );
+
+            // 2. Filtros Dinámicos
+            $('.filter-btn').click(function() {
+                // Actualizar botón activo
+                $('.filter-btn').removeClass('active');
+                $(this).addClass('active');
+
+                let filterValue = $(this).attr('data-filter');
+                let allItems = $('.dest-item');
+
+                if(filterValue === 'all') {
+                    // Mostrar todos con un efecto suave
+                    allItems.show(400);
+                } else {
+                    // Ocultar todos, luego filtrar y mostrar
+                    allItems.hide(200);
+                    allItems.filter(function() {
+                        // Comprobamos si la card incluye la categoría (ej: "aventura cultural" contiene "aventura")
+                        return $(this).attr('data-category').includes(filterValue);
+                    }).show(400);
+                }
+            });
+            
+            // 3. Leer el parámetro de la URL y aplicar filtro automático
+            const urlParams = new URLSearchParams(window.location.search);
+            const filterParam = urlParams.get('filter');
+            
+            if (filterParam) {
+                // Disparar automáticamente un click en el botón correspondiente
+                $('.filter-btn[data-filter="' + filterParam + '"]').trigger('click');
+            }
+            
+            // Permite hover en el menú Dropdown principal para desktop
+            if ($(window).width() > 992) {
+                $('.navbar .dropdown').hover(function() {
+                    $(this).find('.dropdown-menu').first().stop(true, true).delay(100).slideDown();
+                }, function() {
+                    $(this).find('.dropdown-menu').first().stop(true, true).delay(50).slideUp();
+                });
+                
+                // Hacer que el enlace principal sea clickeable en escritorio
+                $('.navbar .dropdown > a').click(function() {
+                    location.href = this.href;
+                });
+            }
+        });
+    </script>
+</body>
+</html>

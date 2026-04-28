@@ -1,0 +1,140 @@
+.destinos-header {
+  text-align: center;
+  padding: var(--space-8) 0;
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.destinos-header h1 {
+  font-size: 2.5rem;
+  margin-bottom: var(--space-4);
+}
+
+.filter-container {
+  padding: var(--space-8) 0;
+}
+
+.filter-input {
+  display: none;
+}
+
+.filter-labels {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin-bottom: var(--space-8);
+}
+
+.filter-label {
+  padding: var(--space-2) var(--space-4);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all var(--transition-fast);
+}
+
+.filter-label:hover {
+  background-color: var(--color-primary);
+  color: white;
+  border-color: var(--color-primary);
+}
+
+/* Estilo del botón de filtro activo dependiendo del radio button seleccionado */
+#filter-all:checked ~ .filter-labels label[for="filter-all"],
+#filter-playa:checked ~ .filter-labels label[for="filter-playa"],
+#filter-cultural:checked ~ .filter-labels label[for="filter-cultural"],
+#filter-aventura:checked ~ .filter-labels label[for="filter-aventura"],
+#filter-gastronomico:checked ~ .filter-labels label[for="filter-gastronomico"] {
+  background-color: var(--color-primary);
+  color: white;
+  border-color: var(--color-primary);
+}
+
+/* Lógica de filtrado CSS: Oculta los destinos que no coinciden con la categoría seleccionada */
+#filter-playa:checked ~ .masonry-grid .dest-item:not([data-category~="playa"]),
+#filter-cultural:checked ~ .masonry-grid .dest-item:not([data-category~="cultural"]),
+#filter-aventura:checked ~ .masonry-grid .dest-item:not([data-category~="aventura"]),
+#filter-gastronomico:checked ~ .masonry-grid .dest-item:not([data-category~="gastronomico"]) {
+  display: none;
+}
+
+/* Grilla tipo Masonry para organizar las imágenes de destinos */
+.masonry-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  grid-auto-rows: 200px;
+  gap: var(--space-4);
+  align-items: start;
+}
+
+.dest-item {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  background-color: var(--color-border);
+  box-shadow: var(--shadow-sm);
+  height: 100%;
+}
+
+.dest-item.tall {
+  grid-row: span 2;
+}
+
+.dest-item.medium {
+  grid-row: span 1;
+}
+
+.dest-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-normal);
+}
+
+.dest-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  transition: opacity var(--transition-normal);
+  padding: var(--space-4);
+  text-align: center;
+}
+
+.dest-item:hover .dest-img {
+  transform: scale(1.1);
+}
+
+.dest-item:hover .dest-overlay {
+  opacity: 1;
+}
+
+.dest-overlay h3 {
+  color: white;
+  font-size: 1.5rem;
+  transform: translateY(20px);
+  transition: transform var(--transition-normal);
+  margin-bottom: var(--space-2);
+}
+
+.dest-overlay p {
+  transform: translateY(20px);
+  transition: transform var(--transition-normal);
+  font-size: 0.9rem;
+}
+
+.dest-item:hover .dest-overlay h3,
+.dest-item:hover .dest-overlay p {
+  transform: translateY(0);
+}

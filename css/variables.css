@@ -1,0 +1,189 @@
+:root {
+  /* Paleta de colores principal para el tema claro */
+  --color-primary: #2563eb;
+  --color-primary-dark: #1d4ed8;
+  --color-secondary: #0ea5e9;
+  --color-accent: #f59e0b;
+  --color-bg: #f8fafc;
+  --color-surface: #ffffff;
+  --color-text: #0f172a;
+  --color-text-muted: #64748b;
+  --color-border: #e2e8f0;
+  
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  
+  --font-primary: 'Inter', system-ui, -apple-system, sans-serif;
+  
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  
+  --transition-fast: 0.2s ease-in-out;
+  --transition-normal: 0.3s ease-in-out;
+}
+
+[data-theme="dark"] {
+  /* Colores adaptados para cuando el usuario cambie al modo oscuro */
+  --color-bg: #0f172a;
+  --color-surface: #1e293b;
+  --color-text: #f8fafc;
+  --color-text-muted: #94a3b8;
+  --color-border: #334155;
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.5), 0 2px 4px -2px rgb(0 0 0 / 0.5);
+
+  /* Sincronizar variables globales de Bootstrap con el tema oscuro */
+  --bs-body-bg: var(--color-bg);
+  --bs-body-color: var(--color-text);
+}
+
+/* Forzar utilidades de Bootstrap para que se inviertan en Modo Noche */
+[data-theme="dark"] .bg-light,
+[data-theme="dark"] .bg-white {
+  background-color: var(--color-bg) !important;
+  color: var(--color-text) !important;
+}
+
+[data-theme="dark"] .text-dark {
+  color: var(--color-text) !important;
+}
+
+[data-theme="dark"] .text-muted {
+  color: var(--color-text-muted) !important;
+}
+
+[data-theme="dark"] .card,
+[data-theme="dark"] .modal-content,
+[data-theme="dark"] .dropdown-menu {
+  background-color: var(--color-surface) !important;
+  color: var(--color-text) !important;
+  border-color: var(--color-border) !important;
+}
+
+[data-theme="dark"] .table {
+  --bs-table-bg: var(--color-surface);
+  --bs-table-color: var(--color-text);
+  --bs-table-hover-color: var(--color-text);
+  --bs-table-border-color: var(--color-border);
+  --bs-table-striped-color: var(--color-text);
+  --bs-table-striped-bg: rgba(255, 255, 255, 0.05);
+  --bs-table-hover-bg: rgba(255, 255, 255, 0.1);
+}
+
+/* Fila Premium en Modo Día */
+html:not([data-theme="dark"]) .table-primary {
+  --bs-table-bg: rgba(37, 99, 235, 0.08); /* Ligeramente azulado/oscuro por defecto */
+  --bs-table-color: var(--color-text); /* Texto oscuro normal por defecto */
+  --bs-table-hover-bg: var(--color-text); /* Fondo muy oscuro al pasar el cursor */
+  --bs-table-hover-color: var(--color-surface);
+}
+html:not([data-theme="dark"]) .table-primary:hover .text-success {
+  color: #4ade80 !important; /* Verde brillante para que resalte en el fondo oscuro del hover */
+}
+html:not([data-theme="dark"]) .table-primary:not(:hover) .text-success {
+  color: #198754 !important; /* Verde clásico de Bootstrap cuando no tiene el cursor encima */
+}
+
+/* Mejorar contraste de filas destacadas y textos de éxito en Modo Noche */
+[data-theme="dark"] .table-primary {
+  --bs-table-bg: rgba(37, 99, 235, 0.2);
+  --bs-table-color: var(--color-text);
+}
+[data-theme="dark"] .text-success {
+  color: #4ade80 !important; /* Verde más claro y brillante */
+}
+
+/* Botones Outline de filtros (Blog) para que se vean bien en fondo oscuro */
+[data-theme="dark"] .btn-outline-dark {
+  color: var(--color-text);
+  border-color: var(--color-border);
+}
+[data-theme="dark"] .btn-outline-dark:hover,
+[data-theme="dark"] .btn-outline-dark.active {
+  background-color: var(--color-text);
+  color: var(--color-bg);
+}
+
+/* =========================================
+   Adaptar Navbar (Barra de Menú) Dinámicamente
+   ========================================= */
+.navbar.bg-dark {
+  background-color: var(--color-surface) !important;
+  transition: background-color var(--transition-normal);
+}
+.navbar.navbar-dark .navbar-brand,
+.navbar.navbar-dark .navbar-nav .nav-link {
+  color: var(--color-text) !important;
+  transition: color var(--transition-normal);
+}
+.navbar.navbar-dark .navbar-nav .nav-link:hover,
+.navbar.navbar-dark .navbar-nav .nav-link.active {
+  color: var(--color-primary) !important;
+}
+
+/* Invertir colores del icono de hamburguesa y botón de luna en Modo Día */
+html:not([data-theme="dark"]) .navbar.navbar-dark .navbar-toggler-icon {
+  filter: invert(1);
+}
+html:not([data-theme="dark"]) .navbar.navbar-dark .navbar-toggler,
+html:not([data-theme="dark"]) .navbar.navbar-dark .btn-outline-light {
+  border-color: var(--color-border) !important;
+  color: var(--color-text) !important;
+}
+
+/* =========================================
+   Cajas de Texto y Formularios (Gris Destacado)
+   ========================================= */
+.form-control, .form-select {
+  background-color: var(--color-bg) !important;
+  border-color: var(--color-border) !important;
+  color: #475569 !important; /* Gris oscuro destacado para modo día */
+  font-weight: 400; /* Peso de fuente para que destaque */
+}
+.form-control:focus, .form-select:focus {
+  background-color: var(--color-surface) !important;
+  color: #1e293b !important;
+}
+
+[data-theme="dark"] .form-control,
+[data-theme="dark"] .form-select {
+  color: #cbd5e1 !important; /* Gris claro destacado para modo noche */
+}
+[data-theme="dark"] .form-control:focus,
+[data-theme="dark"] .form-select:focus {
+  color: #f8fafc !important;
+}
+
+/* =========================================
+   Adaptar Footer Dinámicamente
+   ========================================= */
+footer.bg-dark {
+  background-color: var(--color-surface) !important;
+  color: var(--color-text) !important;
+  border-top: 1px solid var(--color-border);
+  transition: background-color var(--transition-normal), color var(--transition-normal);
+}
+footer.bg-dark .text-light {
+  color: var(--color-text) !important;
+  transition: color var(--transition-normal);
+}
+footer.bg-dark a.text-light:hover {
+  color: var(--color-primary) !important;
+}
+footer.bg-dark .border-secondary {
+  border-color: var(--color-border) !important;
+}
+
+/* =========================================
+   Adaptar Cabeceras de Tablas Dinámicamente
+   ========================================= */
+.table-dark, .table-dark th, .table-dark td {
+  background-color: var(--color-surface) !important;
+  color: var(--color-text) !important;
+  border-color: var(--color-border) !important;
+}

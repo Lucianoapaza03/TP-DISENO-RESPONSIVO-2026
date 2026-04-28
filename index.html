@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Polar Viajes | Descubre el Mundo</title>
+    <meta name="description" content="Sitio web de turismo con las mejores ofertas, agencias y destinos del mundo.">
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <!-- Enlace a hojas de estilo originales (manteniendo variables y efectos que no rompan Bootstrap) -->
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/effects.css">
+    <link rel="stylesheet" href="css/pages/home.css">
+    <script src="js/theme.js" defer></script>
+    
+    <style>
+        /* Ajustes rápidos para combinar Bootstrap con el tema oscuro/claro existente */
+        .navbar-brand img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; margin-right: 10px; }
+        .hero { position: relative; height: 100vh; overflow: hidden; display: flex; align-items: center; justify-content: center; text-align: center; color: white; }
+        .hero-video { position: absolute; top: 50%; left: 50%; min-width: 100%; min-height: 100%; width: auto; height: auto; z-index: -2; transform: translateX(-50%) translateY(-50%); }
+        .hero-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: -1; }
+        .hero-content { display: none; /* Oculto para animarlo con jQuery */ }
+        .card { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+        .card:hover { transform: translateY(-10px); box-shadow: 0 10px 20px rgba(0,0,0,0.2); }
+        .stat-item { text-align: center; padding: 2rem 0; }
+        .stat-number { font-size: 3rem; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <!-- Cabecera principal y barra de navegación Bootstrap -->
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top shadow">
+            <div class="container">
+                <a class="navbar-brand d-flex align-items-center" href="index.html">
+                    <img src="assets/icons/icono-pagina-viaje.jpeg" alt="Logo">
+                    Polar Viajes
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                
+                <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                    <ul class="navbar-nav align-items-center">
+                        <li class="nav-item">
+                            <a class="nav-link active" href="index.html">Inicio</a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="destinos.html" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="bi bi-globe-americas me-1"></i> Destinos
+                            </a>
+                            <ul class="dropdown-menu shadow mt-0" aria-labelledby="navbarDropdown" style="border-radius: 0;">
+                                <li><a class="dropdown-item" href="destinos.html?filter=all">Todos los Destinos</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item" href="destinos.html?filter=playa">Sol y Playa</a></li>
+                                <li><a class="dropdown-item" href="destinos.html?filter=cultural">Cultural</a></li>
+                                <li><a class="dropdown-item" href="destinos.html?filter=aventura">Aventura</a></li>
+                                <li><a class="dropdown-item" href="destinos.html?filter=gastronomico">Gastronómico</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item"><a class="nav-link" href="agencias.html">Agencias</a></li>
+                        <li class="nav-item"><a class="nav-link" href="precios.html">Precios</a></li>
+                        <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
+                        <li class="nav-item"><a class="nav-link" href="contacto.html">Contacto</a></li>
+                        <li class="nav-item ms-3">
+                            <button id="themeToggle" class="btn btn-outline-light btn-sm rounded-circle" aria-label="Alternar modo oscuro">
+                                🌙
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Sección Hero con video de fondo -->
+        <section class="hero">
+            <div class="hero-overlay"></div>
+            <video class="hero-video" autoplay muted loop playsinline>
+                <source src="assets/videos/hero-turismo.mp4" type="video/mp4">
+                Tu navegador no soporta videos HTML5.
+            </video>
+            
+            <div class="hero-content container position-relative z-1">
+                <h1 class="display-3 fw-bold">Descubre Tu Próxima Aventura</h1>
+                <p class="lead mb-4">Explora los destinos más fascinantes, encuentra las mejores agencias y planifica el viaje de tus sueños con nosotros.</p>
+                <a href="destinos.html" class="btn btn-primary btn-lg px-5 rounded-pill shadow">Explorar Destinos</a>
+            </div>
+        </section>
+
+        <!-- Sección de destinos destacados en tarjetas de Bootstrap -->
+        <section class="destinations py-5 bg-light" id="destinations">
+            <div class="container">
+                <h2 class="text-center mb-5 fw-bold">Destinos Destacados</h2>
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <div class="card h-100 border-0 shadow-sm">
+                            <img src="assets/images/paris.jpg" class="card-img-top" alt="París, Francia" style="height: 200px; object-fit: cover;">
+                            <div class="card-body">
+                                <h5 class="card-title fw-bold">París, Francia</h5>
+                                <p class="card-text text-muted">Disfruta de la ciudad del amor, su arquitectura icónica, museos de clase mundial y gastronomía inigualable.</p>
+                            </div>
+                            <div class="card-footer bg-white border-0 d-flex justify-content-between align-items-center pb-3">
+                                <span class="fw-bold text-primary">Desde USD 850</span>
+                                <a href="#" class="btn btn-outline-primary btn-sm">Ver Detalles</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="card h-100 border-0 shadow-sm">
+                            <img src="assets/images/tokio.jpg" class="card-img-top" alt="Tokio, Japón" style="height: 200px; object-fit: cover;">
+                            <div class="card-body">
+                                <h5 class="card-title fw-bold">Tokio, Japón</h5>
+                                <p class="card-text text-muted">Sumérgete en una metrópolis vibrante donde la tecnología punta se encuentra con la tradición milenaria.</p>
+                            </div>
+                            <div class="card-footer bg-white border-0 d-flex justify-content-between align-items-center pb-3">
+                                <span class="fw-bold text-primary">Desde USD 1,200</span>
+                                <a href="#" class="btn btn-outline-primary btn-sm">Ver Detalles</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="card h-100 border-0 shadow-sm">
+                            <img src="assets/images/londres.jpg" class="card-img-top" alt="Londres, UK" style="height: 200px; object-fit: cover;">
+                            <div class="card-body">
+                                <h5 class="card-title fw-bold">Londres, UK</h5>
+                                <p class="card-text text-muted">Explora la historia viva, maravíllate con el Big Ben y disfruta de una cultura urbana diversa y emocionante.</p>
+                            </div>
+                            <div class="card-footer bg-white border-0 d-flex justify-content-between align-items-center pb-3">
+                                <span class="fw-bold text-primary">Desde USD 950</span>
+                                <a href="#" class="btn btn-outline-primary btn-sm">Ver Detalles</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contadores numéricos animados (jQuery) -->
+        <section class="stats py-5 text-white">
+            <div class="container">
+                <div class="row text-center">
+                    <div class="col-md-4 stat-item">
+                        <div class="stat-number" data-target="500">0</div>
+                        <div class="stat-label fs-5 text-uppercase tracking-wider">Visitantes Mensuales</div>
+                    </div>
+                    <div class="col-md-4 stat-item">
+                        <div class="stat-number" data-target="150">0</div>
+                        <div class="stat-label fs-5 text-uppercase tracking-wider">Destinos Disponibles</div>
+                    </div>
+                    <div class="col-md-4 stat-item">
+                        <div class="stat-number" data-target="50">0</div>
+                        <div class="stat-label fs-5 text-uppercase tracking-wider">Agencias Aliadas</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Carousel de testimonios Bootstrap -->
+        <section class="testimonials py-5">
+            <div class="container">
+                <h2 class="text-center mb-5 fw-bold">Lo Que Dicen Nuestros Viajeros</h2>
+                
+                <div id="testimonialCarousel" class="carousel slide bg-light rounded-4 shadow-sm p-5 text-center mx-auto" data-bs-ride="carousel" style="max-width: 800px;">
+                    <div class="carousel-indicators mb-0" style="bottom: 10px;">
+                        <button type="button" data-bs-target="#testimonialCarousel" data-bs-slide-to="0" class="active bg-primary" aria-current="true" aria-label="Slide 1"></button>
+                        <button type="button" data-bs-target="#testimonialCarousel" data-bs-slide-to="1" class="bg-primary" aria-label="Slide 2"></button>
+                        <button type="button" data-bs-target="#testimonialCarousel" data-bs-slide-to="2" class="bg-primary" aria-label="Slide 3"></button>
+                    </div>
+                    <div class="carousel-inner pb-4">
+                        <div class="carousel-item active">
+                            <i class="bi bi-chat-quote-fill display-4 text-primary mb-3"></i>
+                            <p class="fs-4 fst-italic">"El mejor viaje de mi vida. Todo estuvo organizado a la perfección. ¡Recomendado 100%!"</p>
+                            <h5 class="mt-4 fw-bold">- María García</h5>
+                        </div>
+                        <div class="carousel-item">
+                            <i class="bi bi-chat-quote-fill display-4 text-primary mb-3"></i>
+                            <p class="fs-4 fst-italic">"Pudimos encontrar la oferta ideal para nuestras vacaciones en familia en un tiempo récord."</p>
+                            <h5 class="mt-4 fw-bold">- Carlos López</h5>
+                        </div>
+                        <div class="carousel-item">
+                            <i class="bi bi-chat-quote-fill display-4 text-primary mb-3"></i>
+                            <p class="fs-4 fst-italic">"La atención de las agencias y la calidad de los destinos superaron nuestras expectativas."</p>
+                            <h5 class="mt-4 fw-bold">- Ana Martínez</h5>
+                        </div>
+                    </div>
+                    <button class="carousel-control-prev" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon bg-dark rounded-circle" aria-hidden="true" style="width: 30px; height: 30px;"></span>
+                        <span class="visually-hidden">Anterior</span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="next">
+                        <span class="carousel-control-next-icon bg-dark rounded-circle" aria-hidden="true" style="width: 30px; height: 30px;"></span>
+                        <span class="visually-hidden">Siguiente</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Pie de página con información y enlaces Bootstrap -->
+    <footer class="bg-dark text-light pt-5 pb-3">
+        <div class="container">
+            <div class="row gy-4">
+                <div class="col-lg-4">
+                    <h5 class="fw-bold mb-3">Acerca de Nosotros</h5>
+                    <p class="text-muted">Somos tu mejor opción para planificar viajes inolvidables. Descubre destinos, agencias y precios en un solo lugar.</p>
+                    <div class="d-flex gap-3 mt-3">
+                        <!-- Sprite en Redes Sociales -->
+                        <a href="#" class="d-inline-block" title="Facebook"><span class="sprite sprite-fb"></span></a>
+                        <a href="#" class="d-inline-block" title="Twitter"><span class="sprite sprite-tw"></span></a>
+                        <a href="#" class="d-inline-block" title="Instagram"><span class="sprite sprite-ig"></span></a>
+                    </div>
+                </div>
+
+                <div class="col-lg-4">
+                    <h5 class="fw-bold mb-3">Suscríbete al Newsletter</h5>
+                    <form class="d-flex" onsubmit="event.preventDefault();">
+                        <input type="email" class="form-control me-2" placeholder="Tu correo electrónico" required>
+                        <!-- Sprite en Botones -->
+                        <button type="submit" class="btn btn-primary d-flex align-items-center gap-2"><span class="sprite sprite-send"></span> Suscribir</button>
+                    </form>
+                </div>
+
+                <div class="col-lg-4">
+                    <!-- Sprite en Icono Personalizado -->
+                    <h5 class="fw-bold mb-3"><span class="sprite sprite-map me-2"></span>Nuestra Ubicación</h5>
+                    <div class="ratio ratio-16x9 rounded overflow-hidden">
+                        <iframe src="https://www.openstreetmap.org/export/embed.html?bbox=-65.34211158752443%2C-24.195392656910793%2C-65.26417732238771%2C-24.16104271816553&amp;layer=mapnik" title="Mapa de Ubicación" loading="lazy"></iframe>
+                    </div>
+                </div>
+            </div>
+            <hr class="mt-5 border-secondary">
+            <div class="text-center text-muted">
+                <p class="mb-0">&copy; 2026 Polar Viajes.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Botón Flotante Phishing -->
+    <button class="btn btn-warning btn-lg btn-phishing-float rounded-pill fw-bold" data-bs-toggle="modal" data-bs-target="#phishingModal">
+        <i class="bi bi-shield-exclamation"></i> Simulación Phishing
+    </button>
+
+    <!-- Modal Educativo Phishing -->
+    <div class="modal fade" id="phishingModal" tabindex="-1" aria-labelledby="phishingModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header bg-danger text-white">
+                    <h5 class="modal-title fw-bold" id="phishingModalLabel"><i class="bi bi-exclamation-triangle-fill"></i> Alerta: Módulo Educativo de Seguridad</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <p class="fs-5">En Polar Viajes nos preocupamos por tu seguridad. Aprende a identificar correos falsos (Phishing) que intentan robar tus datos.</p>
+                    
+                    <div class="card border-danger mt-4 bg-light">
+                        <div class="card-header bg-white fw-bold text-dark border-bottom-0">
+                            De: <strong>soporte@poIar-viajes-seguridad.com</strong> <br>
+                            Asunto: <span class="text-danger">Bloqueo de tu cuenta - Actualiza tus datos urgentes</span>
+                        </div>
+                        <div class="card-body">
+                            <p>Estimado usuario,</p>
+                            <p>Hemos detectado actividad inusual. Para evitar la cancelación de tus reservas, haz clic en el siguiente enlace para verificar tu tarjeta de crédito:</p>
+                            <div class="text-center my-4">
+                                <button class="btn btn-primary" id="btnPhishLink">Verificar mi cuenta ahora</button>
+                            </div>
+                            <p>Atentamente,<br>El equipo de seguridad.</p>
+                        </div>
+                    </div>
+
+                    <h5 class="mt-4 fw-bold">Interacción Educativa:</h5>
+                    <p>Haz clic en los errores o señales de fraude que encuentres en el correo de arriba.</p>
+                    
+                    <!-- Botones ocultos sobre el texto simulando zonas clickeables -->
+                    <div class="d-flex flex-wrap gap-2 mt-3">
+                        <button class="btn btn-outline-secondary btn-sm phish-clue" data-msg="¡Bien! El dominio es falso (dice poIar con 'i' mayúscula y añade -seguridad).">1. Remitente Sospechoso</button>
+                        <button class="btn btn-outline-secondary btn-sm phish-clue" data-msg="¡Exacto! El sentido de urgencia extrema ('Bloqueo de cuenta') es una táctica típica.">2. Tono de Urgencia</button>
+                        <button class="btn btn-outline-secondary btn-sm phish-clue" data-msg="¡Correcto! Nunca te pediremos verificar tu tarjeta mediante un correo no solicitado.">3. Petición de Tarjeta</button>
+                    </div>
+
+                    <div id="phishingFeedback" class="alert alert-success mt-3 d-none fw-bold"></div>
+                </div>
+                <div class="modal-footer">
+                    <p class="text-muted small w-100 text-center mb-0">Recordatorio: Ninguna agencia seria solicitará tus datos bancarios por email.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- jQuery CDN -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <!-- Bootstrap 5 JS Bundle (incluye Popper) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Script personalizado para animaciones jQuery -->
+    <script>
+        $(document).ready(function() {
+            // 1. Animación del Hero con jQuery
+            $('.hero-content').fadeIn(2000).css('display', 'block');
+            
+            // 2. Animación de los contadores cuando el usuario hace scroll
+            let isAnimated = false;
+            $(window).scroll(function() {
+                // Verificar si la sección de stats está visible
+                let oTop = $('.stats').offset().top - window.innerHeight;
+                if (!isAnimated && $(window).scrollTop() > oTop) {
+                    $('.stat-number').each(function() {
+                        let $this = $(this);
+                        let target = $this.data('target');
+                        $({ Counter: 0 }).animate({ Counter: target }, {
+                            duration: 2000,
+                            easing: 'swing',
+                            step: function() {
+                                $this.text(Math.ceil(this.Counter));
+                            },
+                            complete: function() {
+                                $this.text(target); // Asegurarse de que termine en el número exacto
+                            }
+                        });
+                    });
+                    isAnimated = true; // Para que no se repita la animación
+                }
+            });
+
+            // 3. Phishing Module Logic (jQuery)
+            $('.phish-clue').click(function() {
+                let msg = $(this).attr('data-msg');
+                $(this).removeClass('btn-outline-secondary').addClass('btn-danger text-white');
+                $('#phishingFeedback').hide().text(msg).removeClass('d-none').fadeIn();
+            });
+
+            $('#btnPhishLink').click(function(e) {
+                e.preventDefault();
+                alert('¡CUIDADO! En la vida real, hacer clic aquí te llevaría a un sitio web fraudulento para robar tus datos.');
+            });
+
+            // 4. Permite hacer click en el menú dropdown principal para navegar o abrir dependiendo el requerimiento
+            if ($(window).width() > 992) {
+                $('.navbar .dropdown').hover(function() {
+                    $(this).find('.dropdown-menu').first().stop(true, true).delay(100).slideDown();
+                }, function() {
+                    $(this).find('.dropdown-menu').first().stop(true, true).delay(50).slideUp();
+                });
+                
+                // Hacer que el enlace principal sea clickeable en escritorio
+                $('.navbar .dropdown > a').click(function() {
+                    location.href = this.href;
+                });
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Polar Viajes | Contacto Avanzado</title>
+    <meta name="description" content="Formulario de contacto para solicitar información sobre viajes y agencias.">
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <script src="js/theme.js" defer></script>
+    
+    <style>
+        body { padding-top: 70px; }
+        .navbar-brand img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; margin-right: 10px; }
+        /* Animación suave para feedback de inputs */
+        .form-control { transition: border-color 0.3s, box-shadow 0.3s; }
+    </style>
+</head>
+<body class="bg-light">
+
+    <!-- Cabecera principal y barra de navegación Bootstrap -->
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top shadow">
+            <div class="container">
+                <a class="navbar-brand d-flex align-items-center" href="index.html">
+                    <img src="assets/icons/icono-pagina-viaje.jpeg" alt="Logo">
+                    Polar Viajes
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                
+                <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                    <ul class="navbar-nav align-items-center">
+                        <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="destinos.html" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="bi bi-globe-americas me-1"></i> Destinos
+                            </a>
+                            <ul class="dropdown-menu shadow mt-0" aria-labelledby="navbarDropdown" style="border-radius: 0;">
+                                <li><a class="dropdown-item" href="destinos.html?filter=all">Todos los Destinos</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item" href="destinos.html?filter=playa">Sol y Playa</a></li>
+                                <li><a class="dropdown-item" href="destinos.html?filter=cultural">Cultural</a></li>
+                                <li><a class="dropdown-item" href="destinos.html?filter=aventura">Aventura</a></li>
+                                <li><a class="dropdown-item" href="destinos.html?filter=gastronomico">Gastronómico</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item"><a class="nav-link" href="agencias.html">Agencias</a></li>
+                        <li class="nav-item"><a class="nav-link" href="precios.html">Precios</a></li>
+                        <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
+                        <li class="nav-item"><a class="nav-link active" href="contacto.html">Contacto</a></li>
+                        <li class="nav-item ms-3">
+                            <button id="themeToggle" class="btn btn-outline-light btn-sm rounded-circle" aria-label="Alternar modo oscuro">
+                                🌙
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <!-- Tarjeta del Formulario usando Bootstrap Flexbox y Grid -->
+                <div class="card shadow-lg border-0 rounded-4">
+                    <div class="card-body p-sm-5 p-4">
+                        <div class="text-center mb-4">
+                            <h1 class="fw-bold display-5 text-primary"><i class="bi bi-envelope-paper-fill"></i> Contáctanos</h1>
+                            <p class="text-muted fs-5">Déjanos tus datos y nos comunicaremos contigo a la brevedad.</p>
+                        </div>
+
+                        <!-- Formulario HTML5 que será validado por jQuery -->
+                        <form id="contactForm" novalidate>
+                            <div class="row g-4">
+                                
+                                <!-- Nombre -->
+                                <div class="col-md-6">
+                                    <label for="nombre" class="form-label fw-bold">Nombre Completo <span class="text-danger">*</span></label>
+                                    <input type="text" class="form-control form-control-lg" id="nombre" placeholder="Ej: Juan Pérez" required pattern="^[A-Za-zÁÉÍÓÚáéíóúÑñ\s]{3,}$">
+                                    <div class="invalid-feedback">Solo letras (mínimo 3 caracteres).</div>
+                                </div>
+                                
+                                <!-- Email -->
+                                <div class="col-md-6">
+                                    <label for="email" class="form-label fw-bold">Correo Electrónico <span class="text-danger">*</span></label>
+                                    <input type="email" class="form-control form-control-lg" id="email" placeholder="ejemplo@correo.com" required>
+                                    <div class="invalid-feedback">Ingresa un formato de correo válido.</div>
+                                </div>
+
+                                <!-- Teléfono -->
+                                <div class="col-md-6">
+                                    <label for="telefono" class="form-label fw-bold">Teléfono <span class="text-muted fw-normal">(Opcional)</span></label>
+                                    <input type="tel" class="form-control form-control-lg" id="telefono" placeholder="Ej: 3884123456" pattern="^[0-9]{8,15}$">
+                                    <div class="invalid-feedback">Solo números (entre 8 y 15 dígitos).</div>
+                                </div>
+
+                                <!-- Agencia -->
+                                <div class="col-md-6">
+                                    <label for="agencia" class="form-label fw-bold">Agencia de Interés</label>
+                                    <select class="form-select form-select-lg" id="agencia">
+                                        <option value="">Ninguna en particular</option>
+                                        <option value="global">Global Trips</option>
+                                        <option value="eco">EcoAventura</option>
+                                        <option value="sky">SkyHigh Vuelos</option>
+                                    </select>
+                                </div>
+
+                                <!-- Mensaje -->
+                                <div class="col-12">
+                                    <label for="mensaje" class="form-label fw-bold">Tu Mensaje <span class="text-danger">*</span></label>
+                                    <textarea class="form-control form-control-lg" id="mensaje" rows="4" placeholder="Escribe tu consulta aquí..." required></textarea>
+                                    <div class="invalid-feedback">El mensaje es obligatorio y debe tener al menos 10 caracteres.</div>
+                                </div>
+
+                                <!-- Botón Submit con Spinner (Flexbox para centrar) -->
+                                <div class="col-12 d-flex justify-content-center mt-5">
+                                    <button type="submit" class="btn btn-primary btn-lg px-5 rounded-pill shadow-sm d-flex align-items-center gap-2 transition" id="btnSubmit" disabled>
+                                        <!-- Spinner Bootstrap (Oculto por defecto) -->
+                                        <span class="spinner-border spinner-border-sm d-none" id="submitSpinner" role="status" aria-hidden="true"></span>
+                                        <i class="bi bi-send-fill" id="submitIcon"></i>
+                                        <span id="btnText" class="fw-bold">Enviar Mensaje</span>
+                                    </button>
+                                </div>
+
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal de Confirmación Bootstrap -->
+    <div class="modal fade" id="successModal" tabindex="-1" aria-labelledby="successModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content text-center p-4 rounded-4 border-0 shadow-lg">
+                <div class="modal-body">
+                    <i class="bi bi-check-circle-fill text-success" style="font-size: 5rem;"></i>
+                    <h2 class="mt-4 fw-bold" id="successModalLabel">¡Mensaje Enviado!</h2>
+                    <p class="text-muted fs-5 mt-3">Hemos recibido tus datos correctamente. Un asesor de Polar Viajes se comunicará contigo pronto.</p>
+                    <button type="button" class="btn btn-success btn-lg px-5 rounded-pill mt-4" data-bs-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pie de página con información y enlaces Bootstrap -->
+    <footer class="bg-dark text-light pt-5 pb-3 mt-5">
+        <div class="container">
+            <div class="row gy-4">
+                <div class="col-lg-4">
+                    <h5 class="fw-bold mb-3">Acerca de Nosotros</h5>
+                    <p class="text-muted">Somos tu mejor opción para planificar viajes inolvidables. Descubre destinos, agencias y precios en un solo lugar.</p>
+                    <div class="d-flex gap-3 mt-3">
+                        <a href="#" class="d-inline-block" title="Facebook"><span class="sprite sprite-fb"></span></a>
+                        <a href="#" class="d-inline-block" title="Twitter"><span class="sprite sprite-tw"></span></a>
+                        <a href="#" class="d-inline-block" title="Instagram"><span class="sprite sprite-ig"></span></a>
+                    </div>
+                </div>
+
+                <div class="col-lg-4">
+                    <h5 class="fw-bold mb-3">Suscríbete al Newsletter</h5>
+                    <form class="d-flex" onsubmit="event.preventDefault();">
+                        <input type="email" class="form-control me-2" placeholder="Tu correo electrónico" required>
+                        <button type="submit" class="btn btn-primary d-flex align-items-center gap-2"><span class="sprite sprite-send"></span> Suscribir</button>
+                    </form>
+                </div>
+
+                <div class="col-lg-4">
+                    <h5 class="fw-bold mb-3"><span class="sprite sprite-map me-2"></span>Nuestra Ubicación</h5>
+                    <div class="ratio ratio-16x9 rounded overflow-hidden">
+                        <iframe src="https://www.openstreetmap.org/export/embed.html?bbox=-65.34211158752443%2C-24.195392656910793%2C-65.26417732238771%2C-24.16104271816553&amp;layer=mapnik" title="Mapa de Ubicación" loading="lazy"></iframe>
+                    </div>
+                </div>
+            </div>
+            <hr class="mt-5 border-secondary">
+            <div class="text-center text-muted">
+                <p class="mb-0">&copy; 2026 Polar Viajes.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- jQuery CDN -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        $(document).ready(function() {
+            
+            // Expresiones regulares para validación
+            const regexNombre = /^[A-Za-zÁÉÍÓÚáéíóúÑñ\s]{3,}$/;
+            const regexEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            const regexTel = /^[0-9]{8,15}$/;
+
+            // Función de Sanitización (Previene Inyecciones HTML/XSS)
+            function sanitizeData(input) {
+                const map = {
+                    '&': '&amp;',
+                    '<': '&lt;',
+                    '>': '&gt;',
+                    '"': '&quot;',
+                    "'": '&#x27;',
+                    "/": '&#x2F;',
+                };
+                const reg = /[&<>"'/]/ig;
+                return input.replace(reg, (match) => (map[match]));
+            }
+
+            // Función para validar un campo individual
+            function validateField(elementSelector, regex, minLen = 0, showClasses = true) {
+                let $el = $(elementSelector);
+                let val = $el.val().trim();
+                let isRequired = $el.prop('required');
+                let isValid = false;
+
+                if (val.length === 0) {
+                    isValid = !isRequired; // Si está vacío y no es requerido, es válido
+                } else if (regex) {
+                    isValid = regex.test(val);
+                } else if (minLen) {
+                    isValid = val.length >= minLen;
+                }
+
+                // Cambiar clases visuales de Bootstrap solo si showClasses es true
+                if (showClasses) {
+                    if (isValid) {
+                        $el.removeClass('is-invalid').addClass('is-valid');
+                    } else {
+                        $el.removeClass('is-valid').addClass('is-invalid');
+                    }
+                }
+
+                return isValid;
+            }
+
+            // Función principal que revisa todo el formulario (silenciosamente por defecto)
+            function checkForm() {
+                let nombreOK = validateField('#nombre', regexNombre, 0, false);
+                let emailOK = validateField('#email', regexEmail, 0, false);
+                
+                // El teléfono es opcional
+                let valTel = $('#telefono').val().trim();
+                let telOK = (valTel === '' || regexTel.test(valTel));
+                
+                let mensajeOK = validateField('#mensaje', null, 10, false);
+
+                // Habilitar o deshabilitar botón de envío
+                if (nombreOK && emailOK && telOK && mensajeOK) {
+                    $('#btnSubmit').prop('disabled', false);
+                } else {
+                    $('#btnSubmit').prop('disabled', true);
+                }
+            }
+
+            // Evento de escucha en tiempo real al escribir (.on('input'))
+            $('#nombre, #email, #telefono, #mensaje').on('input', function() {
+                // 1. Validar visualmente SOLO el campo actual
+                let id = $(this).attr('id');
+                if (id === 'nombre') validateField('#nombre', regexNombre, 0, true);
+                else if (id === 'email') validateField('#email', regexEmail, 0, true);
+                else if (id === 'mensaje') validateField('#mensaje', null, 10, true);
+                else if (id === 'telefono') {
+                    if ($(this).val().trim() !== '') validateField('#telefono', regexTel, 0, true);
+                    else $(this).removeClass('is-invalid is-valid');
+                }
+                
+                // 2. Comprobar silenciosamente todo el formulario para activar/desactivar el botón
+                checkForm();
+            });
+
+            // Controlar el evento de envío (Submit)
+            $('#contactForm').on('submit', function(e) {
+                e.preventDefault(); // Evita recargar la página
+                
+                // Aplicar la SANITIZACIÓN a los datos antes de procesarlos o enviarlos
+                let nombreSanitizado = sanitizeData($('#nombre').val().trim());
+                let emailSanitizado = sanitizeData($('#email').val().trim());
+                let mensajeSanitizado = sanitizeData($('#mensaje').val().trim());
+                
+                console.log("Datos sanitizados listos para envío seguro:", nombreSanitizado, emailSanitizado);
+
+                // Mostrar Spinner de carga
+                $('#submitSpinner').removeClass('d-none');
+                $('#submitIcon').addClass('d-none');
+                $('#btnText').text('Enviando datos...');
+                $('#btnSubmit').prop('disabled', true);
+
+                // Simular una llamada de red de 2 segundos
+                setTimeout(function() {
+                    // Ocultar Spinner
+                    $('#submitSpinner').addClass('d-none');
+                    $('#submitIcon').removeClass('d-none');
+                    $('#btnText').text('Enviar Mensaje');
+                    
+                    // Limpiar el formulario
+                    $('#contactForm')[0].reset();
+                    $('.form-control').removeClass('is-valid is-invalid');
+                    
+                    // Mostrar Modal de confirmación de Bootstrap
+                    var successModal = new bootstrap.Modal(document.getElementById('successModal'));
+                    successModal.show();
+                }, 2000);
+            });
+
+            // Dropdown en navbar para desktop
+            if ($(window).width() > 992) {
+                $('.navbar .dropdown').hover(function() {
+                    $(this).find('.dropdown-menu').first().stop(true, true).delay(100).slideDown();
+                }, function() {
+                    $(this).find('.dropdown-menu').first().stop(true, true).delay(50).slideUp();
+                });
+                
+                // Hacer que el enlace principal sea clickeable en escritorio
+                $('.navbar .dropdown > a').click(function() {
+                    location.href = this.href;
+                });
+            }
+        });
+    </script>
+</body>
+</html>

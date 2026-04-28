@@ -1,0 +1,58 @@
+/* Animaciones y Efectos (Keyframes) */
+
+/* Fade In Up para el texto del Hero */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Animación de pop-in para los contadores */
+@keyframes popIn {
+  0% { opacity: 0; transform: scale(0.5); }
+  70% { transform: scale(1.1); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+/* Simulación de contador animado usando CSS @property */
+/* Esto permite animar variables numéricas en navegadores modernos */
+@property --num {
+  syntax: "<integer>";
+  initial-value: 0;
+  inherits: false;
+}
+
+@keyframes countUp500 {
+  from { --num: 0; }
+  to { --num: 500; }
+}
+
+@keyframes countUp150 {
+  from { --num: 0; }
+  to { --num: 150; }
+}
+
+@keyframes countUp50 {
+  from { --num: 0; }
+  to { --num: 50; }
+}
+
+.counter-value {
+  counter-reset: count var(--num);
+  animation-duration: 3s;
+  animation-timing-function: ease-out;
+  animation-fill-mode: forwards;
+}
+
+.counter-value::after {
+  content: counter(count) "+";
+}
+
+.counter-500 { animation-name: countUp500; }
+.counter-150 { animation-name: countUp150; }
+.counter-50 { animation-name: countUp50; }

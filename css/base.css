@@ -1,0 +1,90 @@
+/* Reseteo básico para evitar los márgenes y paddings por defecto de los navegadores */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-primary);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.6;
+  transition: background-color var(--transition-normal), color var(--transition-normal);
+  overflow-x: hidden;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+img, video {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  line-height: 1.2;
+  margin-bottom: var(--space-4);
+  color: inherit;
+}
+
+p {
+  margin-bottom: var(--space-4);
+}
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--space-4);
+}
+
+/* Estilos compartidos para botones en toda la web */
+.btn {
+  display: inline-block;
+  padding: var(--space-2) var(--space-4);
+  background-color: var(--color-primary);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.btn:hover {
+  background-color: var(--color-primary-dark);
+  transform: translateY(-2px);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* =========================================
+   Sprite CSS (Redes Sociales, Botones, Iconos)
+   ========================================= */
+.sprite {
+  display: inline-block;
+  background-image: url('../assets/images/sprite.png'); /* Ruta a tu imagen consolidada */
+  background-repeat: no-repeat;
+  width: 24px;
+  height: 24px;
+  vertical-align: middle;
+}
+
+/* Coordenadas para mostrar solo el icono correspondiente usando background-position */
+.sprite-fb   { background-position: 0 0; }        /* Red Social 1 */
+.sprite-tw   { background-position: -24px 0; }    /* Red Social 2 */
+.sprite-ig   { background-position: -48px 0; }    /* Red Social 3 */
+.sprite-send { background-position: -72px 0; }    /* Botón */
+.sprite-map  { background-position: -96px 0; }    /* Icono Personalizado */

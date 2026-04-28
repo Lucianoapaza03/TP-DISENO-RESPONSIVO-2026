@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Polar Viajes | Comparador de Precios</title>
+    <meta name="description" content="Compara precios y beneficios de nuestros diferentes destinos y paquetes.">
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <script src="js/theme.js" defer></script>
+    
+    <style>
+        body { padding-top: 70px; }
+        .navbar-brand img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; margin-right: 10px; }
+        
+        /* Clase añadida por jQuery para el Hover Dinámico de Columnas */
+        .hover-col { background-color: rgba(0, 0, 0, 0.05) !important; transition: background-color 0.2s ease; }
+        [data-theme="dark"] .hover-col { background-color: rgba(255, 255, 255, 0.08) !important; }
+        
+        /* Tooltip custom color (Opcional, Bootstrap los maneja bien por defecto) */
+        .tooltip-icon { cursor: help; color: var(--primary-color, #0d6efd); margin-left: 5px; }
+    </style>
+</head>
+<body class="bg-light">
+
+    <!-- Cabecera principal y barra de navegación Bootstrap -->
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top shadow">
+            <div class="container">
+                <a class="navbar-brand d-flex align-items-center" href="index.html">
+                    <img src="assets/icons/icono-pagina-viaje.jpeg" alt="Logo">
+                    Polar Viajes
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                
+                <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                    <ul class="navbar-nav align-items-center">
+                        <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="destinos.html" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="bi bi-globe-americas me-1"></i> Destinos
+                            </a>
+                            <ul class="dropdown-menu shadow mt-0" aria-labelledby="navbarDropdown" style="border-radius: 0;">
+                                <li><a class="dropdown-item" href="destinos.html?filter=all">Todos los Destinos</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item" href="destinos.html?filter=playa">Sol y Playa</a></li>
+                                <li><a class="dropdown-item" href="destinos.html?filter=cultural">Cultural</a></li>
+                                <li><a class="dropdown-item" href="destinos.html?filter=aventura">Aventura</a></li>
+                                <li><a class="dropdown-item" href="destinos.html?filter=gastronomico">Gastronómico</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item"><a class="nav-link" href="agencias.html">Agencias</a></li>
+                        <li class="nav-item"><a class="nav-link active" href="precios.html">Precios</a></li>
+                        <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
+                        <li class="nav-item"><a class="nav-link" href="contacto.html">Contacto</a></li>
+                        <li class="nav-item ms-3">
+                            <button id="themeToggle" class="btn btn-outline-light btn-sm rounded-circle" aria-label="Alternar modo oscuro">
+                                🌙
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container py-5">
+        <section class="text-center mb-5">
+            <h1 class="display-4 fw-bold">Comparador de Destinos</h1>
+            <p class="lead text-muted">Encuentra el paquete que mejor se adapte a tus necesidades y presupuesto.</p>
+        </section>
+
+        <!-- Tabla Comparativa con Tooltips y Hover Dinámico -->
+        <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover table-bordered align-middle text-center mb-0" id="pricingTable">
+                        <thead class="table-dark">
+                            <tr>
+                                <th class="py-3" style="width: 25%;">Paquete / Destino</th>
+                                <th class="py-3" style="width: 15%;">Duración</th>
+                                <th class="py-3" style="width: 20%;">Alojamiento</th>
+                                <th class="py-3" style="width: 15%;">Precio Base</th>
+                                <th class="py-3" style="width: 25%;">Beneficios Extra</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="fw-bold text-start ps-4">
+                                    Básico - Playa del Carmen
+                                </td>
+                                <td>5 Días</td>
+                                <td>3 Estrellas</td>
+                                <td class="fw-bold text-success">USD 500</td>
+                                <td>Ninguno</td>
+                            </tr>
+                            <tr>
+                                <td class="fw-bold text-start ps-4">
+                                    Cultural - Roma
+                                </td>
+                                <td>7 Días</td>
+                                <td>4 Estrellas</td>
+                                <td class="fw-bold text-success">USD 900</td>
+                                <td>
+                                    Tours Guiados 
+                                    <i class="bi bi-info-circle-fill tooltip-icon fs-5" data-bs-toggle="tooltip" data-bs-placement="top" title="Incluye entradas a los museos principales y guía en español."></i>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="fw-bold text-start ps-4">
+                                    Aventura - Patagonia
+                                </td>
+                                <td>8 Días</td>
+                                <td>Cabañas / Glamping</td>
+                                <td class="fw-bold text-success">USD 1,100</td>
+                                <td>
+                                    Seguro Extendido 
+                                    <i class="bi bi-info-circle-fill tooltip-icon fs-5" data-bs-toggle="tooltip" data-bs-placement="top" title="Cobertura total para deportes de riesgo y rescate en montaña."></i>
+                                </td>
+                            </tr>
+                            <tr class="table-primary">
+                                <td class="fw-bold text-start ps-4">
+                                    Premium - París <span class="badge bg-danger ms-2">Más Popular</span>
+                                </td>
+                                <td>10 Días</td>
+                                <td>5 Estrellas (All Inclusive)</td>
+                                <td class="fw-bold text-success">USD 1,500</td>
+                                <td>
+                                    Pase VIP 
+                                    <i class="bi bi-info-circle-fill tooltip-icon fs-5" data-bs-toggle="tooltip" data-bs-placement="top" title="Acceso ilimitado a áreas exclusivas, traslados privados y cenas gourmet."></i>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Pie de página con información y enlaces Bootstrap -->
+    <footer class="bg-dark text-light pt-5 pb-3 mt-5">
+        <div class="container">
+            <div class="row gy-4">
+                <div class="col-lg-4">
+                    <h5 class="fw-bold mb-3">Acerca de Nosotros</h5>
+                    <p class="text-muted">Somos tu mejor opción para planificar viajes inolvidables. Descubre destinos, agencias y precios en un solo lugar.</p>
+                    <div class="d-flex gap-3 mt-3">
+                        <a href="#" class="d-inline-block" title="Facebook"><span class="sprite sprite-fb"></span></a>
+                        <a href="#" class="d-inline-block" title="Twitter"><span class="sprite sprite-tw"></span></a>
+                        <a href="#" class="d-inline-block" title="Instagram"><span class="sprite sprite-ig"></span></a>
+                    </div>
+                </div>
+
+                <div class="col-lg-4">
+                    <h5 class="fw-bold mb-3">Suscríbete al Newsletter</h5>
+                    <form class="d-flex" onsubmit="event.preventDefault();">
+                        <input type="email" class="form-control me-2" placeholder="Tu correo electrónico" required>
+                        <button type="submit" class="btn btn-primary d-flex align-items-center gap-2"><span class="sprite sprite-send"></span> Suscribir</button>
+                    </form>
+                </div>
+
+                <div class="col-lg-4">
+                    <h5 class="fw-bold mb-3"><span class="sprite sprite-map me-2"></span>Nuestra Ubicación</h5>
+                    <div class="ratio ratio-16x9 rounded overflow-hidden">
+                        <iframe src="https://www.openstreetmap.org/export/embed.html?bbox=-65.34211158752443%2C-24.195392656910793%2C-65.26417732238771%2C-24.16104271816553&amp;layer=mapnik" title="Mapa de Ubicación" loading="lazy"></iframe>
+                    </div>
+                </div>
+            </div>
+            <hr class="mt-5 border-secondary">
+            <div class="text-center text-muted">
+                <p class="mb-0">&copy; 2026 Polar Viajes.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- jQuery CDN -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <!-- Bootstrap 5 JS Bundle (Requerido para Tooltips) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        $(document).ready(function() {
+            
+            // 1. Inicializar Tooltips de Bootstrap
+            var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+            var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+              return new bootstrap.Tooltip(tooltipTriggerEl)
+            });
+
+            // 2. Hover Dinámico con jQuery
+            // Bootstrap ya tiene 'table-hover' para filas. Usaremos jQuery para resaltar la COLUMNA entera.
+            $('#pricingTable td, #pricingTable th').hover(
+                function() {
+                    // Al entrar el cursor
+                    let colIndex = $(this).index();
+                    // Agregar clase a todos los td y th que compartan el mismo índice
+                    $('#pricingTable tr').each(function() {
+                        $(this).children().eq(colIndex).addClass('hover-col');
+                    });
+                },
+                function() {
+                    // Al salir el cursor
+                    let colIndex = $(this).index();
+                    $('#pricingTable tr').each(function() {
+                        $(this).children().eq(colIndex).removeClass('hover-col');
+                    });
+                }
+            );
+
+            // Dropdown en navbar para desktop
+            if ($(window).width() > 992) {
+                $('.navbar .dropdown').hover(function() {
+                    $(this).find('.dropdown-menu').first().stop(true, true).delay(100).slideDown();
+                }, function() {
+                    $(this).find('.dropdown-menu').first().stop(true, true).delay(50).slideUp();
+                });
+                
+                // Hacer que el enlace principal sea clickeable en escritorio
+                $('.navbar .dropdown > a').click(function() {
+                    location.href = this.href;
+                });
+            }
+        });
+    </script>
+</body>
+</html>
